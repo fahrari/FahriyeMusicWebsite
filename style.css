@@ -967,21 +967,16 @@ footer p { color: var(--text-muted); font-size: 0.85rem; }
 #popup-btn:hover { background: transparent; color: #141414; border-color: #141414; }
 #popup-close {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  background: rgba(0,0,0,0.5);
+  top: 0.6rem;
+  right: 0.75rem;
+  background: none;
   border: none;
-  border-radius: 50%;
   color: #fff;
-  font-size: 1.2rem;
-  width: 1.8rem;
-  height: 1.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 1.4rem;
   cursor: pointer;
   line-height: 1;
-  opacity: 0.85;
+  opacity: 0.8;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
   z-index: 10;
 }
 #popup-close:hover { opacity: 1; }
