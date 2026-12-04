@@ -34,10 +34,13 @@
           <img src="genesis ep cover.jpeg" alt="GENESIS EP" />
         </div>
         <div class="planet" data-index="1">
-          <img src="resist cover (2).jpg" alt="RESIST" />
+          <img src="breakingsound.png" alt="Tickets" />
         </div>
         <div class="planet" data-index="2">
-          <img src="squarecover.PNG" alt="GENESIS" />
+          <img src="resist thumbnail.png" alt="RESIST MV" />
+        </div>
+        <div class="planet" data-index="3">
+          <img src="resist cover (2).jpg" alt="RESIST" />
         </div>
 
         <div class="orbit-info">
@@ -136,8 +139,9 @@
   <script>
     const releases = [
       { meta: 'EP · December 4, 2026', title: 'GENESIS EP', desc: 'My debut EP - out now.', link: 'https://ffm.to/genesis-blci', linkText: 'Listen ↗' },
+      { meta: 'Live · December 15, 2026', title: 'Breaking Sound', desc: 'First ever live performance at Bill\'s Bar, Boston.', link: 'https://link.dice.fm/R83db3878bf2', linkText: 'Get Tickets ↗' },
+      { meta: 'Music Video · Out Now', title: 'RESIST', desc: 'Watch the official music video for RESIST.', link: 'https://www.youtube.com/watch?v=b3EuyfFzy2o', linkText: 'Watch Now ↗' },
       { meta: 'Single · Out Now', title: 'RESIST', desc: 'My latest single — out on all platforms now.', link: 'https://ffm.to/resist-2thf', linkText: 'Listen Now ↗' },
-      { meta: 'Single · 2026', title: 'GENESIS', desc: '"GENESIS" — out on all platforms.', link: 'https://ffm.to/genesis-qetb', linkText: 'Listen ↗' },
     ];
 
     const planets = document.querySelectorAll('.planet');
@@ -147,18 +151,23 @@
       const total = planets.length;
       planets.forEach((p, i) => {
         const offset = ((i - current + total) % total);
-        const angles = [0, 1, -1];
-        const angle = angles[offset] * 55;
+        // hide planets that are more than 1 away (not center, not immediate neighbors)
+        const isLeft = offset === total - 1;
+        const isRight = offset === 1;
+        const isCenter = offset === 0;
+        const visible = isCenter || isLeft || isRight;
+        const angleMap = { center: 0, right: 55, left: -55 };
+        const angle = isCenter ? 0 : isRight ? 55 : isLeft ? -55 : 110;
         const rad = angle * Math.PI / 180;
         const r = 180;
         const x = Math.sin(rad) * r;
         const z = Math.cos(rad) * r;
         const scale = 0.4 + (z / r) * 0.6;
-        const opacity = offset === 0 ? 1 : 0.5;
         p.style.transform = `translateX(${x}px) scale(${scale})`;
-        p.style.opacity = opacity;
+        p.style.opacity = visible ? (isCenter ? 1 : 0.5) : 0;
+        p.style.pointerEvents = visible ? 'auto' : 'none';
         p.style.zIndex = Math.round(z + 200);
-        p.classList.toggle('active', offset === 0);
+        p.classList.toggle('active', isCenter);
       });
       const d = releases[current];
       document.getElementById('orbit-meta').textContent = d.meta;
