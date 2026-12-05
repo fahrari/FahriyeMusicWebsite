@@ -82,58 +82,49 @@
     /* Releases */
     .epk-releases {
       display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: var(--radius);
-      overflow: hidden;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      padding: 1rem 0;
     }
     .epk-release-row {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      padding: 1.2rem 1.6rem;
-      background: rgba(255,255,255,0.02);
-      flex-wrap: wrap;
+      gap: 0.6rem;
+      text-decoration: none;
+      width: 170px;
     }
-    .epk-release-row:hover { background: rgba(255,255,255,0.05); }
-    .epk-release-info { flex: 1; min-width: 0; }
+    .epk-release-cover {
+      width: 160px;
+      height: 160px;
+      border-radius: 8px;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .epk-release-row:hover .epk-release-cover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .epk-release-info { text-align: center; }
     .epk-release-info h3 {
       font-family: var(--font);
-      font-size: 1.2rem;
+      font-size: 0.85rem;
       font-weight: 400;
       color: var(--text);
-      margin: 0 0 3px;
+      margin: 0 0 2px;
+      letter-spacing: 0.05em;
     }
     .epk-release-info p {
-      font-size: 0.75rem;
+      font-size: 0.65rem;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      opacity: 0.6;
+      opacity: 0.5;
       margin: 0;
     }
-    .epk-release-tag {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--text-muted);
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-    .epk-release-tag.upcoming {
-      border-color: #E5B374;
-      color: #E5B374;
-    }
-    .epk-release-link {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #E5B374;
-      text-decoration: none;
-    }
-    .epk-release-link:hover { text-decoration: underline; }
+    .epk-release-tag { display: none; }
+    .epk-release-link { display: none; }
 
     /* Press */
     .epk-press-list {
@@ -398,50 +389,45 @@
       <h2 class="section-title">Discography</h2>
       <div class="epk-releases">
 
-        <div class="epk-release-row">
+        <a class="epk-release-row" href="https://ffm.to/genesis-blci" target="_blank">
+          <img src="genesis ep cover.jpeg" alt="GENESIS EP" class="epk-release-cover" />
           <div class="epk-release-info">
             <h3>GENESIS EP</h3>
             <p>Debut EP · Dec 4, 2026</p>
           </div>
-          <span class="epk-release-tag upcoming">EP</span>
-          <a href="https://ffm.to/genesis-blci" target="_blank" class="epk-release-link">Listen →</a>
-        </div>
+        </a>
 
-        <div class="epk-release-row">
+        <a class="epk-release-row" href="https://ffm.to/resist-2thf" target="_blank">
+          <img src="resist cover (2).jpg" alt="RESIST" class="epk-release-cover" />
           <div class="epk-release-info">
             <h3>RESIST</h3>
-            <p>Single · Oct 23, 2026 · GENESIS EP</p>
+            <p>Single · Oct 23, 2026</p>
           </div>
-          <span class="epk-release-tag">Single</span>
-          <a href="https://ffm.to/resist-2thf" target="_blank" class="epk-release-link">Stream →</a>
-        </div>
+        </a>
 
-        <div class="epk-release-row">
+        <a class="epk-release-row" href="https://ffm.to/genesis-qetb" target="_blank">
+          <img src="genesiscover.JPG" alt="GENESIS" class="epk-release-cover" />
           <div class="epk-release-info">
             <h3>GENESIS</h3>
-            <p>Single · Jun 12, 2026 · GENESIS EP</p>
+            <p>Single · Jun 12, 2026</p>
           </div>
-          <span class="epk-release-tag">Single</span>
-          <a href="https://ffm.to/genesis-qetb" target="_blank" class="epk-release-link">Stream →</a>
-        </div>
+        </a>
 
-        <div class="epk-release-row">
+        <a class="epk-release-row" href="https://ffm.to/make-or-break" target="_blank">
+          <img src="mob1.jpg" alt="Make or Break" class="epk-release-cover" />
           <div class="epk-release-info">
             <h3>Make or Break</h3>
             <p>Single · Oct 31, 2025</p>
           </div>
-          <span class="epk-release-tag">Single</span>
-          <a href="https://ffm.to/make-or-break" target="_blank" class="epk-release-link">Stream →</a>
-        </div>
+        </a>
 
-        <div class="epk-release-row">
+        <a class="epk-release-row" href="https://ffm.to/move-y32r" target="_blank">
+          <img src="move1.PNG" alt="Move" class="epk-release-cover" />
           <div class="epk-release-info">
             <h3>Move</h3>
             <p>Debut Single · Jul 4, 2025</p>
           </div>
-          <span class="epk-release-tag">Single</span>
-          <a href="https://ffm.to/move-y32r" target="_blank" class="epk-release-link">Stream →</a>
-        </div>
+        </a>
 
       </div>
     </div>
