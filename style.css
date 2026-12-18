@@ -712,7 +712,7 @@ section:nth-child(even) { background: transparent; }
   border-color: rgba(255,189,89,0.5);
 }
 .music-card {
-  background: var(--bg3);
+  background: #000;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -2420,4 +2420,36 @@ footer p { color: var(--text-muted); font-size: 0.85rem; }
 @keyframes nazarGlow {
   0%, 100% { filter: drop-shadow(0 0 10px rgba(80,160,255,0.6)) drop-shadow(0 0 24px rgba(80,160,255,0.3)); }
   50% { filter: drop-shadow(0 0 18px rgba(80,160,255,0.95)) drop-shadow(0 0 40px rgba(80,160,255,0.5)); }
+}
+
+/* Homepage intro */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: introBg 3.8s ease forwards;
+}
+#intro-glow {
+  width: min(60vw, 420px);
+  height: auto;
+  opacity: 0;
+  transform-origin: 50.25% 53%;
+  animation: introZoom 3.8s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+body.intro-playing { overflow: hidden; }
+@keyframes introZoom {
+  0%   { opacity: 0; transform: scale(0.85); }
+  30%  { opacity: 1; transform: scale(1); }
+  55%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(400); }
+}
+@keyframes introBg {
+  0%, 60% { background: #000; }
+  100%    { background: rgba(0,0,0,0); }
 }

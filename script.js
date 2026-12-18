@@ -1,9 +1,4 @@
 // Popup
-const popup = document.getElementById('popup-overlay');
-if (popup) {
-  document.getElementById('popup-close').addEventListener('click', () => popup.classList.add('hidden'));
-  popup.addEventListener('click', e => { if (e.target === popup) popup.classList.add('hidden'); });
-}
 
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');

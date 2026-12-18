@@ -27,33 +27,50 @@
     <div class="container">
       <h2 class="section-title" style="animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;">what's new?</h2>
 
-      <div class="orbit-system" style="animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;">
-        <div class="orbit-ring"></div>
+      <div class="music-grid" style="animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;">
 
-        <div class="planet active" data-index="0">
-          <img src="genesis ep cover.jpeg" alt="GENESIS EP" />
-        </div>
-        <div class="planet" data-index="1">
-          <img src="breakingsound.png" alt="Tickets" />
-        </div>
-        <div class="planet" data-index="2">
-          <img src="resist thumbnail.png" alt="RESIST MV" />
-        </div>
-        <div class="planet" data-index="3">
-          <img src="resist cover (2).jpg" alt="RESIST" />
-        </div>
-
-        <div class="orbit-info">
-          <p class="orbit-meta" id="orbit-meta"></p>
-          <h3 class="orbit-title" id="orbit-title"></h3>
-          <p class="orbit-desc" id="orbit-desc"></p>
-          <a class="orbit-link press-panel-link" id="orbit-link" href="#" target="_blank"></a>
+        <div class="music-card">
+          <div class="album-art placeholder-art">
+            <img src="genesis ep cover.jpeg" alt="GENESIS EP" />
+          </div>
+          <div class="music-info">
+            <h3>GENESIS EP</h3>
+            <p class="music-meta">EP · December 4, 2026</p>
+            <p>My debut EP - out now.</p>
+            <div class="music-links">
+              <a href="https://ffm.to/genesis-blci" target="_blank" class="btn btn-small btn-outline">Listen</a>
+            </div>
+          </div>
         </div>
 
-        <div class="orbit-nav">
-          <button class="orbit-prev">←</button>
-          <button class="orbit-next">→</button>
+        <div class="music-card">
+          <div class="album-art placeholder-art">
+            <img src="resist thumbnail.png" alt="RESIST MV" />
+          </div>
+          <div class="music-info">
+            <h3>RESIST</h3>
+            <p class="music-meta">Music Video · Out Now</p>
+            <p>Watch the official music video for RESIST.</p>
+            <div class="music-links">
+              <a href="https://www.youtube.com/watch?v=b3EuyfFzy2o" target="_blank" class="btn btn-small btn-outline">Watch Now</a>
+            </div>
+          </div>
         </div>
+
+        <div class="music-card">
+          <div class="album-art placeholder-art">
+            <img src="resist cover (2).jpg" alt="RESIST" />
+          </div>
+          <div class="music-info">
+            <h3>RESIST</h3>
+            <p class="music-meta">Single · Out Now</p>
+            <p>My latest single — out on all platforms now.</p>
+            <div class="music-links">
+              <a href="https://ffm.to/resist-2thf" target="_blank" class="btn btn-small btn-outline">Listen Now</a>
+            </div>
+          </div>
+        </div>
+
       </div>
       <div class="covers-dropdown" style="animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.5s both;">
         <button class="covers-toggle" aria-expanded="false">covers <span class="covers-arrow">↓</span></button>
@@ -135,68 +152,6 @@
       </div><!-- end covers-dropdown -->
     </div>
   </section><!-- end #music -->
-
-  <script>
-    const releases = [
-      { meta: 'EP · December 4, 2026', title: 'GENESIS EP', desc: 'My debut EP - out now.', link: 'https://ffm.to/genesis-blci', linkText: 'Listen ↗' },
-      { meta: 'Live · December 15, 2026', title: 'Breaking Sound', desc: 'First ever live performance at Bill\'s Bar, Boston.', link: 'https://link.dice.fm/R83db3878bf2', linkText: 'Get Tickets ↗' },
-      { meta: 'Music Video · Out Now', title: 'RESIST', desc: 'Watch the official music video for RESIST.', link: 'https://www.youtube.com/watch?v=b3EuyfFzy2o', linkText: 'Watch Now ↗' },
-      { meta: 'Single · Out Now', title: 'RESIST', desc: 'My latest single — out on all platforms now.', link: 'https://ffm.to/resist-2thf', linkText: 'Listen Now ↗' },
-    ];
-
-    const planets = document.querySelectorAll('.planet');
-    let current = 0;
-
-    function positionPlanets() {
-      const total = planets.length;
-      planets.forEach((p, i) => {
-        const offset = ((i - current + total) % total);
-        // hide planets that are more than 1 away (not center, not immediate neighbors)
-        const isLeft = offset === total - 1;
-        const isRight = offset === 1;
-        const isCenter = offset === 0;
-        const visible = isCenter || isLeft || isRight;
-        const angleMap = { center: 0, right: 55, left: -55 };
-        const angle = isCenter ? 0 : isRight ? 55 : isLeft ? -55 : 110;
-        const rad = angle * Math.PI / 180;
-        const r = 180;
-        const x = Math.sin(rad) * r;
-        const z = Math.cos(rad) * r;
-        const scale = 0.4 + (z / r) * 0.6;
-        p.style.transform = `translateX(${x}px) scale(${scale})`;
-        p.style.opacity = visible ? (isCenter ? 1 : 0.5) : 0;
-        p.style.pointerEvents = visible ? 'auto' : 'none';
-        p.style.zIndex = Math.round(z + 200);
-        p.classList.toggle('active', isCenter);
-      });
-      const d = releases[current];
-      document.getElementById('orbit-meta').textContent = d.meta;
-      document.getElementById('orbit-title').textContent = d.title;
-      document.getElementById('orbit-desc').textContent = d.desc;
-      const link = document.getElementById('orbit-link');
-      link.href = d.link;
-      link.textContent = d.linkText;
-    }
-
-    function advance(dir) {
-      current = (current + dir + releases.length) % releases.length;
-      positionPlanets();
-    }
-
-    planets.forEach((p, i) => p.addEventListener('click', () => { current = i; positionPlanets(); }));
-    document.querySelector('.orbit-prev').addEventListener('click', () => advance(-1));
-    document.querySelector('.orbit-next').addEventListener('click', () => advance(1));
-    positionPlanets();
-
-    // Swipe support
-    let touchStartX = 0;
-    const orbitEl = document.querySelector('.orbit-system');
-    orbitEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    orbitEl.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) advance(diff > 0 ? 1 : -1);
-    }, { passive: true });
-  </script>
 
   <script>
     const coversToggle = document.querySelector('.covers-toggle');
