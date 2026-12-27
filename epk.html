@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="glowlogo.png" />
   <style>
+    .epk-page { background: #000; }
+    .epk-page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('GenesisEPFull.png') center/cover;
+    }
     .epk-header {
       padding: 6rem 0 3rem;
       text-align: center;
@@ -25,7 +33,15 @@
     }
     .epk-header .hero-actions {
       margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
     }
+    .epk-orb { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: 150px; text-decoration: none; }
+    .epk-orb-pic { height: 100px; display: flex; align-items: center; justify-content: center; }
+    .epk-orb img { transition: transform 0.3s ease; }
+    .epk-orb:hover img { transform: scale(1.18); }
 
     .epk-section {
       padding: 4rem 0;
@@ -292,25 +308,7 @@
     }
   </style>
 </head>
-<body>
-
-  <nav id="navbar">
-    <div class="nav-inner">
-      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
-      <a class="nav-logo" href="/"><img src="fahriyelogowhitenew.png" class="logo-light" alt="FAHRIYE" /><img src="fahriyelogoblacknew.png" class="logo-dark" alt="FAHRIYE" /></a>
-    </div>
-  </nav>
-
-  <div id="nav-overlay">
-    <button id="nav-close">&times;</button>
-    <ul id="nav-menu">
-      <li><a href="about.html">About</a></li>
-      <li><a href="music.html">Music</a></li>
-      <li><a href="releases.html">Releases</a></li>
-      <li><a href="press.html">Press</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </div>
+<body class="epk-page">
 
   <div class="epk-header">
     <div class="container">
@@ -318,9 +316,8 @@
       <h1><img src="fahriyelogowhitenew.png" alt="FAHRIYE" style="height: clamp(60px, 12vw, 140px); width: auto; display: block; margin: 0 auto;" /></h1>
       <p>Recording Artist</p>
       <div class="hero-actions">
-        <a href="mailto:fahriyeinquiries@gmail.com" class="btn btn-primary">Booking &amp; Inquiries</a>
-        <a href="https://ffm.to/genesis-blci" target="_blank" class="btn btn-outline">Listen to GENESIS EP</a>
-        <a href="https://ffm.to/genesis-qetb" target="_blank" class="btn btn-outline">Where to listen</a>
+        <a href="mailto:fahriyeinquiries@gmail.com" class="epk-orb"><span class="epk-orb-pic"><img src="glow.png" alt="" class="sun-orb-img" style="width:100px" /></span><span class="sun-label">Booking &amp; Inquiries</span></a>
+        <a href="https://ffm.to/genesis-blci" target="_blank" class="epk-orb"><span class="epk-orb-pic"><img src="nazar.png" alt="" class="sun-orb-img nazar-orb" style="width:80px" /></span><span class="sun-label">Listen to GENESIS EP</span></a>
       </div>
     </div>
   </div>
@@ -372,12 +369,16 @@
           <p class="fact-value">Move<br><span style="font-size:0.85rem;opacity:0.6;">July 4th, 2025</span></p>
         </div>
         <div class="fact-item">
-          <p class="fact-label">Upcoming</p>
-          <p class="fact-value">RESIST<br><span style="font-size:0.85rem;opacity:0.6;">Oct 23</span></p>
-        </div>
-        <div class="fact-item">
           <p class="fact-label">Debut EP</p>
           <p class="fact-value">GENESIS EP<br><span style="font-size:0.85rem;opacity:0.6;">December 4, 2026</span></p>
+        </div>
+        <div class="fact-item">
+          <p class="fact-label">Roles</p>
+          <p class="fact-value">Vocalist · Songwriter<br>Producer · Dancer</p>
+        </div>
+        <div class="fact-item">
+          <p class="fact-label">Languages</p>
+          <p class="fact-value">English + German <span style="font-size:0.85rem;opacity:0.6;">Fluent</span><br>French <span style="font-size:0.85rem;opacity:0.6;">Academic</span><br><span style="white-space:nowrap;font-size:0.9em;">Turkish + Spanish <span style="font-size:0.75rem;opacity:0.6;">Beginner</span></span></p>
         </div>
       </div>
     </div>
@@ -434,10 +435,17 @@
   </section>
 
   <!-- Press -->
-  <section class="epk-section">
+  <section class="epk-section" id="press">
     <div class="container">
       <h2 class="section-title">Press Coverage</h2>
       <div class="epk-press-list">
+
+        <div class="epk-press-card">
+          <p class="epk-press-pub">Stereo Stickman · December 2026</p>
+          <h3 class="epk-press-headline">Fahriye — GENESIS</h3>
+          <p class="epk-press-blurb">Stereo Stickman reviews the GENESIS EP: "GENESIS is both ambient and chaotic."</p>
+          <a href="https://stereostickman.com/music/fahriye-genesis/" target="_blank" class="epk-press-read">Read feature →</a>
+        </div>
 
         <div class="epk-press-card">
           <p class="epk-press-pub">The Bandcamp Diaries · December 2026</p>

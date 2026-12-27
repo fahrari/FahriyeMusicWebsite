@@ -2305,13 +2305,12 @@ footer p { color: var(--text-muted); font-size: 0.85rem; }
     transform: none !important;
   }
   /* Left col: About, Contact, Releases | Right col: Music, Press, Vote for me | Bottom: Listen to me */
-  .sun-link:nth-child(6) { order: 0; grid-column: 1 / -1; }  /* Listen to me — top full width */
-  .sun-link:nth-child(1) { order: 1; }  /* About — left row 1 */
-  .sun-link:nth-child(3) { order: 2; }  /* Music — right row 1 */
-  .sun-link:nth-child(4) { order: 3; }  /* Contact — left row 2 */
-  .sun-link:nth-child(2) { order: 4; }  /* Press — right row 2 */
-  .sun-link:nth-child(5) { order: 5; }  /* Releases — left row 3 */
-  .sun-link:nth-child(7) { order: 6; }  /* Tickets — right row 3 */
+  .sun-link:nth-child(5) { order: 0; grid-column: 1 / -1; }  /* Listen to me — top full width */
+  .sun-link:nth-child(1) { order: 1; }  /* About */
+  .sun-link:nth-child(2) { order: 2; }  /* Music */
+  .sun-link:nth-child(3) { order: 3; }  /* Contact */
+  .sun-link:nth-child(4) { order: 4; }  /* Releases */
+  .sun-link:nth-child(6) { order: 5; grid-column: 1 / -1; }  /* Tickets */
   .sun-orb-img { width: 70px !important; }
 }
 
@@ -2453,3 +2452,13 @@ body.intro-playing { overflow: hidden; }
   0%, 60% { background: #000; }
   100%    { background: rgba(0,0,0,0); }
 }
+
+/* Press boxes */
+.press-boxes { padding-top: 9rem !important; }
+.press-card-blurb {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.press-boxes .music-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }

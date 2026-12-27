@@ -3,18 +3,20 @@
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  navbar?.classList.toggle('scrolled', window.scrollY > 50);
 });
 
 // Nav overlay
 const toggle = document.querySelector('.nav-toggle');
 const navOverlay = document.getElementById('nav-overlay');
 const navClose = document.getElementById('nav-close');
-toggle.addEventListener('click', () => navOverlay.classList.add('open'));
-navClose.addEventListener('click', () => navOverlay.classList.remove('open'));
-navOverlay.querySelectorAll('a').forEach(a =>
-  a.addEventListener('click', () => navOverlay.classList.remove('open'))
-);
+if (toggle) {
+  toggle.addEventListener('click', () => navOverlay.classList.add('open'));
+  navClose.addEventListener('click', () => navOverlay.classList.remove('open'));
+  navOverlay.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navOverlay.classList.remove('open'))
+  );
+}
 
 // Contact form
 const contactForm = document.getElementById('contact-form');
